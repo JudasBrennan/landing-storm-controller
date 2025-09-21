@@ -1,0 +1,18 @@
+{
+  "id": "landing-storm-controller",
+  "title": "Landing Storm Controller",
+  "description": "Controls a lightning strike + sound loop on the landing scene, with world/scene options, file pickers, and timing controls.",
+  "version": "1.1.0",
+  "authors": [{ "name": "Judas Brennan" }],
+  "url": "https://github.com/JudasBrennan/landing-storm-controller",
+  "manifest": "https://github.com/JudasBrennan/landing-storm-controller/releases/latest/download/module.json",
+  "download": "https://github.com/JudasBrennan/landing-storm-controller/releases/latest/download/landing-storm-controller.zip",
+  "bugs": "https://github.com/JudasBrennan/landing-storm-controller/issues",
+  "readme": "https://raw.githubusercontent.com/JudasBrennan/landing-storm-controller/main/README.md",
+  "changelog": "https://raw.githubusercontent.com/JudasBrennan/landing-storm-controller/main/CHANGELOG.md",
+  "esmodules": ["scripts/landing-storm-controller.js"],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  }
+}

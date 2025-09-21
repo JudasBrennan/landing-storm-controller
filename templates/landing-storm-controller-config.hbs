@@ -1,0 +1,95 @@
+<form style="padding:12px;display:grid;gap:14px">
+
+  <!-- World timing controls -->
+  <fieldset class="world-controls" style="display:grid;gap:10px;">
+    <legend><strong>World Timings</strong></legend>
+
+    <label style="display:flex;align-items:center;gap:8px;">
+      <input type="checkbox" name="forceWorld" {{#if forceWorld}}checked{{/if}} />
+      <strong>Use World Timings</strong>
+    </label>
+
+    <div class="group" style="display:grid;gap:6px;{{#unless forceWorld}}opacity:0.6{{/unless}}">
+      <label>Initial Delay (ms)</label>
+      <input type="number" name="init" min="{{minInit}}" step="100" value="{{init}}" {{#unless forceWorld}}disabled{{/unless}}/>
+      <small class="notes">Minimum {{minInit}} ms</small>
+    </div>
+
+    <div class="group" style="display:grid;gap:6px;{{#unless forceWorld}}opacity:0.6{{/unless}}">
+      <label>Minimum Delay (ms)</label>
+      <input type="number" name="min" min="{{minMin}}" step="100" value="{{min}}" {{#unless forceWorld}}disabled{{/unless}}/>
+      <small class="notes">Minimum {{minMin}} ms</small>
+    </div>
+
+    <div class="group" style="display:grid;gap:6px;{{#unless forceWorld}}opacity:0.6{{/unless}}">
+      <label>Maximum Delay (ms)</label>
+      <input type="number" name="max" min="{{minMax}}" step="100" value="{{max}}" {{#unless forceWorld}}disabled{{/unless}}/>
+      <small class="notes">Minimum {{minMax}} ms</small>
+    </div>
+  </fieldset>
+
+  <hr/>
+
+  <!-- Advanced Options toggle -->
+  <label style="display:flex;align-items:center;gap:8px;">
+    <input type="checkbox" name="showAdvanced" />
+    <strong>Advanced Options</strong>
+  </label>
+  <small class="notes">Show scene/location/media controls (effect file, sound file, pick location, etc.).</small>
+
+  <!-- Advanced section (hidden until checkbox is checked) -->
+  <div data-section="advanced" style="display:none">
+    <fieldset class="scene-controls" style="display:grid;gap:10px;margin-top:8px;">
+      <legend><strong>Active Scene</strong></legend>
+
+      <div class="row" style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;">
+        <div style="display:grid;gap:6px;">
+          <label>Lightning Location (X / Y)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="number" name="locX" step="1" value="{{locX}}"/>
+            <input type="number" name="locY" step="1" value="{{locY}}"/>
+          </div>
+        </div>
+        <button type="button" data-action="pick-location" class="button"><i class="fas fa-crosshairs"></i> Pick on Canvas</button>
+      </div>
+
+      <div class="group" style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;">
+        <div style="display:grid;gap:6px;">
+          <label>Effect File (Sequencer DB key or path)</label>
+          <input type="text" name="effect" value="{{effect}}" placeholder="e.g. jb2a.lightning_strike.red or modules/yourpack/…/file.webm"/>
+        </div>
+        <button type="button" data-action="pick-effect" class="button"><i class="fas fa-folder-open"></i> Browse</button>
+      </div>
+
+      <div class="group" style="display:grid;gap:6px;">
+        <label>Sound</label>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;">
+          <input type="text" name="sfx" value="{{sfx}}" placeholder="DB key or audio path (ogg, mp3, wav)"/>
+          <button type="button" data-action="pick-sfx" class="button"><i class="fas fa-folder-open"></i> Browse</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
+          <div>
+            <label>Sound Duration (ms)</label>
+            <input type="number" name="sfxDur" min="0" step="100" value="{{sfxDur}}"/>
+          </div>
+          <span class="notes">How long to keep the sound playing before fade-out.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" data-action="add-flags" class="button"><i class="fas fa-plus-circle"></i> Add Flags to Active Scene</button>
+        <button type="button" data-action="remove-flags" class="button"><i class="fas fa-trash"></i> Remove Flags from Active Scene</button>
+      </div>
+    </fieldset>
+  </div>
+
+  <hr/>
+
+  <label style="display:flex;align-items:center;gap:8px;">
+    <input type="checkbox" name="debugMode" {{#if debugMode}}checked{{/if}} />
+    <strong>Debug Mode</strong>
+  </label>
+  <small class="notes">When enabled, the module prints detailed logs to the browser console.</small>
+
+  <button type="submit" class="button"><i class="fas fa-save"></i> Save</button>
+</form>
